@@ -55,7 +55,7 @@ export default function ProjectScroll(){
           >
             {projects.map((project) => (
               <Link href={`/projects/${project.id}`} key={project.id}>
-                <div className="w-[700px] h-[400px] flex flex-row overflow-hidden border border-black shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-[1.02] group bg-white p-8">
+                <div className="w-[700px] h-[400px] flex flex-row overflow-hidden border border-cocoa shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-[1.02] group bg-cream p-8">
                   <div className="w-1/2  flex flex-col justify-between">
                     <div>
                       <h2 className="text-5xl font-bold font-boska mb-4">{project.name}</h2>
@@ -70,7 +70,7 @@ export default function ProjectScroll(){
                         {project.technologies?.map((tech: string, index: number) => (
                           <div 
                             key={index} 
-                            className={`px-3 py-1 rounded-lg border border-black ${getTechColor(tech)}`}
+                            className={`px-3 py-1 rounded-lg border border-cocoa ${getTechColor(tech)}`}
                           >
                             <span className="text-xs font-medium">{tech}</span>
                           </div>
@@ -108,7 +108,7 @@ export default function ProjectScroll(){
         <div className="flex flex-col gap-8">
           {projects.map((project) => (
             <Link href={`/projects/${project.id}`} key={project.id}>
-              <div className="w-full border border-black shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-[1.02] bg-white p-8">
+              <div className="w-full border border-cocoa shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-[1.02] bg-cream p-8">
                 {project.images[0] && (
                   <div className="relative w-full h-[200px]">
                     <Image

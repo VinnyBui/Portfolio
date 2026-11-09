@@ -10,7 +10,7 @@ export default function ScrollAnimations() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsExperienceVisible(true);
-            document.body.style.backgroundColor = "#0a0a0a";
+            document.body.style.backgroundColor = "#2A1715";
             document.body.style.transition = "background-color 0.5s ease-in-out";
           } else {
             setIsExperienceVisible(false);

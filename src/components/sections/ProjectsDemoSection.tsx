@@ -83,7 +83,7 @@ export default function ProjectsDemoSection() {
                       Your browser does not support the video tag.
                     </video>
                   ) : (
-                    <div className="h-full w-full flex items-center justify-center font-clash text-black">
+                    <div className="h-full w-full flex items-center justify-center font-clash text-cocoa">
                       No Media Available
                     </div>    
                   )}
@@ -92,7 +92,7 @@ export default function ProjectsDemoSection() {
                   <h2 className="text-xl md:text-2xl font-semibold">{project.name}</h2>
                   <p className="text-sm md:text-base mt-2">{project.demoDescription}</p>
                   <Link href={`/projects/${project.id}`} className="mt-4 block">
-                    <Button className="hover:bg-black hover:text-white text-black">
+                    <Button className="hover:bg-cocoa hover:text-cream text-cocoa">
                       Read More
                     </Button>
                   </Link>

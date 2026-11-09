@@ -13,7 +13,7 @@ export default function ExperienceSection() {
         {yearData.experiences.map((experience, index) => (
           <div key={`${yearData.year}-${index}`}>
             <div className="mb-4">
-              <h3 className="text-white text-base md:text-xl font-clash font-bold mb-1">
+              <h3 className="text-cream text-base md:text-xl font-clash font-bold mb-1">
                 {experience.role}
               </h3>
               <p className="text-neutral-400 text-sm md:text-base mb-1">
@@ -26,7 +26,7 @@ export default function ExperienceSection() {
                 {experience.description}
               </p>
             </div>
-            <ul className="list-disc text-neutral-200 text-xs md:text-sm pl-4">
+            <ul className="list-disc text-line text-xs md:text-sm pl-4">
               {experience.responsibilities.map((responsibility, respIndex) => (
                 <li key={respIndex}>{responsibility}</li>
               ))}

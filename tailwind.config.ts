@@ -9,9 +9,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        border: "var(--border)",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        border: "hsl(var(--border))",
+        cocoa: { DEFAULT: "#452826", muted: "#7A5E55" },
+        cream: { DEFAULT: "#F5EFE6", deep: "#EADFCF" },
+        cherry: "#D94137",
+        espresso: "#2A1715",
+        crema: "#C89B6D",
+        line: "#D9C9B6",
       },
       fontFamily: {
         clash: ["var(--font-clash)", "sans-serif"],

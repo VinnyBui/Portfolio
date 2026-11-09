@@ -51,7 +51,7 @@ export default function ProjectContent({ project }: ProjectContentProps) {
           {project.technologies?.map((tech, index) => (
             <span 
               key={index} 
-              className={`px-3 py-1 rounded-lg border border-black text-sm md:text-base ${getTechColor(tech)}`}
+              className={`px-3 py-1 rounded-lg border border-cocoa text-sm md:text-base ${getTechColor(tech)}`}
             >
               {tech}
             </span>
@@ -140,7 +140,7 @@ export default function ProjectContent({ project }: ProjectContentProps) {
               <Link href={project.overviewLink} target="_blank">
                 <Button
                   variant="outline"
-                  className="flex items-center gap-2 transition-all duration-300 hover:bg-black hover:text-white"
+                  className="flex items-center gap-2 transition-all duration-300 hover:bg-cocoa hover:text-cream"
                 >
                   <ExternalLink size={16} />
                   Live App
@@ -151,7 +151,7 @@ export default function ProjectContent({ project }: ProjectContentProps) {
               <Link href={project.githubLink} target="_blank">
                 <Button
                   variant="outline"
-                  className="flex items-center gap-2 transition-all duration-300 hover:bg-black hover:text-white"
+                  className="flex items-center gap-2 transition-all duration-300 hover:bg-cocoa hover:text-cream"
                 >
                   <FiGithub size={16} />
                   GitHub Repo

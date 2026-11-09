@@ -13,7 +13,7 @@ export default function ExperienceSection() {
         {yearData.experiences.map((experience, index) => (
           <div key={`${yearData.year}-${index}`}>
             <div className="mb-4">
-              <h3 className="text-cream text-base md:text-xl font-clash font-bold mb-1">
+              <h3 className="text-cream text-base md:text-xl font-sans font-bold mb-1">
                 {experience.role}
               </h3>
               <p className="text-neutral-400 text-sm md:text-base mb-1">

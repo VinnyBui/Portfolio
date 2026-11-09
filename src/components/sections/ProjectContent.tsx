@@ -46,7 +46,7 @@ export default function ProjectContent({ project }: ProjectContentProps) {
     >
       {/* Project Header */}
       <div className="mb-8">
-        <h1 className="text-4xl md:text-6xl font-bold mb-10 font-boska">{project.name}</h1>
+        <h1 className="text-4xl md:text-6xl font-normal mb-10 font-serif">{project.name}</h1>
         <div className="flex gap-2 flex-wrap">
           {project.technologies?.map((tech, index) => (
             <span 

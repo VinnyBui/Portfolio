@@ -49,7 +49,7 @@ export default function ProjectsDemoSection() {
             <h3>Stuff that I&apos;ve been working on</h3>
             <h4>Some are professional work, some are just for fun</h4>
           </div>
-          <h1 className="text-5xl md:text-9xl text-center font-clash font-bold">PROJECTS</h1>
+          <h1 className="text-5xl md:text-9xl text-center font-sans font-bold">PROJECTS</h1>
           <PaginationSelector currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
         </div>
         {/* Right Side - Display Project Images */}
@@ -83,7 +83,7 @@ export default function ProjectsDemoSection() {
                       Your browser does not support the video tag.
                     </video>
                   ) : (
-                    <div className="h-full w-full flex items-center justify-center font-clash text-cocoa">
+                    <div className="h-full w-full flex items-center justify-center font-sans text-cocoa">
                       No Media Available
                     </div>    
                   )}

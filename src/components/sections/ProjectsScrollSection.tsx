@@ -58,7 +58,7 @@ export default function ProjectScroll(){
                 <div className="w-[700px] h-[400px] flex flex-row overflow-hidden border border-cocoa shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-[1.02] group bg-cream p-8">
                   <div className="w-1/2  flex flex-col justify-between">
                     <div>
-                      <h2 className="text-5xl font-bold font-boska mb-4">{project.name}</h2>
+                      <h2 className="text-5xl font-serif font-normal mb-4">{project.name}</h2>
                       <p className="text-sm lg:text-base text-gray-700">
                         {project.demoDescription}
                       </p>

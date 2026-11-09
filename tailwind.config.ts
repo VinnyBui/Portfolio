@@ -20,9 +20,8 @@ export default {
         line: "#D9C9B6",
       },
       fontFamily: {
-        clash: ["var(--font-clash)", "sans-serif"],
-        chubbo: ["var(--font-chubbo)", "sans-serif"],
-        boska: ["Boska", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
     },
   },

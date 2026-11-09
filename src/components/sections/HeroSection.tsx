@@ -30,7 +30,7 @@ export default function HeroSection() {
             priority
           />
           <motion.h1 
-            className="absolute top-[0px] md:top-[16px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-10 font-bold font-boska"
+            className="absolute top-[0px] md:top-[16px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-10 font-serif font-normal"
             initial="hidden"
             animate="visible"
             variants={textVariants}
@@ -39,7 +39,7 @@ export default function HeroSection() {
             PORTFOLIO
           </motion.h1>
           <motion.h1
-            className="absolute top-[60px] md:top-[126px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-0 text-white font-bold font-boska drop-shadow-[2px_2px_0px_black]"
+            className="absolute top-[60px] md:top-[126px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-0 text-white font-serif font-normal drop-shadow-[2px_2px_0px_black]"
             initial="hidden"
             animate="visible"
             variants={textVariants}
@@ -48,7 +48,7 @@ export default function HeroSection() {
             PORTFOLIO
           </motion.h1>
           <motion.h1
-            className="absolute top-[120px] md:top-[236px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-0 text-white font-bold font-boska drop-shadow-[2px_2px_0px_black]"
+            className="absolute top-[120px] md:top-[236px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-0 text-white font-serif font-normal drop-shadow-[2px_2px_0px_black]"
             initial="hidden"
             animate="visible"
             variants={textVariants}
@@ -57,7 +57,7 @@ export default function HeroSection() {
             PORTFOLIO
           </motion.h1>
           <motion.h1
-            className="absolute top-[180px] md:top-[346px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-0 text-white font-bold font-boska drop-shadow-[2px_2px_0px_black]"
+            className="absolute top-[180px] md:top-[346px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-0 text-white font-serif font-normal drop-shadow-[2px_2px_0px_black]"
             initial="hidden"
             animate="visible"
             variants={textVariants}

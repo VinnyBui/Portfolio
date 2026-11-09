@@ -8,8 +8,8 @@ export default function Home() {
   return (
     <>
       <ScrollAnimations />
+      <HeroSection />
       <div className="max-w-screen-xl mx-auto">
-        <HeroSection />
         <AboutSection />
         <ExperienceSection />
         <ProjectsDemoSection />

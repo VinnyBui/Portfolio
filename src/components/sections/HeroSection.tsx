@@ -1,72 +1,33 @@
-"use client"
-import React from "react";
-import Image from "next/image";
-import { motion } from "motion/react";
-
-const textVariants = {
-  hidden: { opacity: 0},
-  visible: (delay: number) => ({
-    opacity: 1,
-    transition: {delay, duration: 0.5, ease: "easeOut" as const},
-  }),
-};
+import Link from "next/link";
+import LineCup from "@/components/features/LineCup";
+import styles from "./HeroSection.module.css";
 
 export default function HeroSection() {
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 100 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      id="home" 
-      className="relative flex items-center text-center py-20 mx-auto">
-      <div className="relative flex items-center self-start pl-10 md:pl-60">
-        <div className="relative">
-          <Image
-            className="relative z-10 w-[180px] h-auto md:w-[300px]"
-            src="/coffee.png"
-            alt="Coffee cup"
-            width={300}
-            height={300}
-            priority
-          />
-          <motion.h1 
-            className="absolute top-[0px] md:top-[16px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-10 font-serif font-normal"
-            initial="hidden"
-            animate="visible"
-            variants={textVariants}
-            custom={0.8}
-          >
-            PORTFOLIO
-          </motion.h1>
-          <motion.h1
-            className="absolute top-[60px] md:top-[126px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-0 text-white font-serif font-normal drop-shadow-[2px_2px_0px_black]"
-            initial="hidden"
-            animate="visible"
-            variants={textVariants}
-            custom={1.1}
-          >
-            PORTFOLIO
-          </motion.h1>
-          <motion.h1
-            className="absolute top-[120px] md:top-[236px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-0 text-white font-serif font-normal drop-shadow-[2px_2px_0px_black]"
-            initial="hidden"
-            animate="visible"
-            variants={textVariants}
-            custom={1.4}
-          >
-            PORTFOLIO
-          </motion.h1>
-          <motion.h1
-            className="absolute top-[180px] md:top-[346px] right-0 translate-x-1/2 md:translate-x-96 -translate-y-1/2 text-6xl md:text-9xl z-0 text-white font-serif font-normal drop-shadow-[2px_2px_0px_black]"
-            initial="hidden"
-            animate="visible"
-            variants={textVariants}
-            custom={1.7} 
-          >
-            PORTFOLIO
-          </motion.h1>
+    <section id="home" className="mock-host">
+      <div className={`mock-frame ${styles.frame}`}>
+        <h1 className={styles.head}>
+          <span className={styles.name}>
+            Vinh Bui<span className={styles.role}> · Software Engineer</span>
+          </span>
+          <span aria-hidden="true" className={styles.word}>
+            P<LineCup className={styles.o} />rtfolio<span className={styles.dot}>.</span>
+          </span>
+          <span className="sr-only">, Portfolio</span>
+        </h1>
+
+        <div className={styles.row}>
+          <p className={styles.where}>
+            Orange County, CA<span>React · Next.js · Python · AWS</span>
+          </p>
+          <p className={styles.intro}>
+            I build modern, responsive web apps with React, Next.js and Python, and automate the repetitive parts.
+          </p>
+          <Link href="/projects" className={styles.btn}>
+            See projects <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

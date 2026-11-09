@@ -9,11 +9,6 @@ export default function Home() {
     <>
       <ScrollAnimations />
       <HeroSection />
-      <div className="max-w-screen-xl mx-auto">
-        <AboutSection />
-        <ExperienceSection />
-        <ProjectsDemoSection />
-      </div>
     </>
   );
 }

@@ -15,7 +15,10 @@ Single-site Next.js 15 App Router portfolio (React 19, Tailwind 3, `motion`), de
 - Content is plain TypeScript, not a CMS or database: `src/lib/experienceData.ts` (grouped by year) and `src/lib/projectsData.ts` (typed `Project` interface, string ids `"1"`, `"2"`, ...). Update site content by editing these files; the interfaces define required fields.
 - `src/components/features/ScrollAnimations.tsx` renders nothing; it observes the element with `id="experience-section"` and flips `document.body` to a dark background when it scrolls into view. Renaming or removing that id in `ExperienceSection` silently breaks the effect.
 - `src/components/ui/` holds shadcn-style primitives (`components.json`, style `new-york`) plus a few Aceternity-style ones (`bento-grid`, `timeline`). `cn()` lives in `src/lib/utils.ts`.
-- Fonts (Clash Display, Chubbo, Boska) come from Fontshare via a single `<link>` in `src/app/layout.tsx`, exposed through CSS variables in `globals.css` and the `font-clash` / `font-chubbo` / `font-boska` Tailwind families.
+- Fonts are self-hosted with `next/font/google` in `src/app/layout.tsx`: Instrument Serif (`font-serif`, regular weight only, so don't pair it with `font-bold`) and Bricolage Grotesque (`font-sans`, also the body font). They're exposed as `--font-serif` / `--font-sans` on `<html>`.
+- Palette lives in `tailwind.config.ts`: `cocoa`, `cream`, `cherry` (accents only, too low-contrast for small text), `espresso`, `crema`, `line`.
+- The nav and hero are an exact port of the approved mockup frame: 375×780 on phones, 1280×800 from `lg` (1024px) up, scaled to fit the screen. `.mock-host` / `.mock-frame` in `globals.css` define `--u` (1 mockup pixel). Size anything in the nav or `HeroSection.module.css` as `calc(N * var(--u))`, not fixed px, or it drifts from the mockup.
+- The hero cup (`src/components/features/LineCup.tsx`) draws on every refresh. After it plays, `data-cup-played` on `<html>` keeps it drawn on client-side navigation back to `/`.
 
 ## Gotchas
 

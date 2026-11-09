@@ -3,92 +3,78 @@ import React from "react";
 import { MenuIcon } from "lucide-react";
 import { Sheet, SheetTrigger, SheetContent, SheetClose, SheetTitle } from "@/components/ui/sheet";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+
+const linkClass =
+  "relative inline-flex flex-col items-center border-b-2 border-transparent hover:border-cocoa transition-all duration-300";
+
+const sheetLinkClass =
+  "relative inline-flex flex-col items-center border-b-2 border-transparent text-[15px] hover:border-cocoa transition-all duration-300";
+
+const SECTION_LINKS = [
+  { href: "/#about", id: "about", label: "About" },
+  { href: "/#experience-section", id: "experience-section", label: "Experience" },
+];
 
 const Navbar = () => {
-  const handleScroll = (elementId: string) => {
-    document.getElementById(elementId)?.scrollIntoView({ behavior: "smooth" });
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (window.location.pathname !== "/") {
+      return;
+    }
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <header className="top-0 left-0 mx-8 md:mx-10">
-      <div className="flex justify-between py-4 mt-20 border-t items-center md:items-start relative">
-        {/* Left Section */}
-        <Link href="/" className="no-underline">
-          <p>Software Engineer</p>
-          <h2 className="font-bold text-4xl md:text-5xl font-serif">Vinh Bui</h2>
+    <header className="mock-host text-cocoa">
+      <div className="mock-frame flex items-center justify-between p-[calc(20*var(--u))] lg:px-[calc(48*var(--u))] lg:py-[calc(26*var(--u))]">
+        <Link href="/" className="font-serif text-[calc(26*var(--u))] leading-none no-underline">
+          VB<span className="text-cherry">.</span>
+          <span className="sr-only"> Vinh Bui, home</span>
         </Link>
+
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex gap-10">
-          <Link
-            href="/#about"
-            onClick={(e) => {
-              if (window.location.pathname !== '/') {
-                return;
-              }
-              e.preventDefault();
-              handleScroll("about");
-            }}
-            className="relative inline-flex flex-col items-center border-b-2 border-transparent hover:border-black transition-all duration-300"
-          >
-            About
-          </Link>
-          <Link
-            href="/projects"
-            className="relative inline-flex flex-col items-center border-b-2 border-transparent hover:border-black transition-all duration-300"
-          >
+        <nav className="hidden gap-[calc(28*var(--u))] text-[calc(15*var(--u))] leading-normal lg:flex">
+          {SECTION_LINKS.map((link) => (
+            <Link key={link.id} href={link.href} onClick={(e) => scrollToSection(e, link.id)} className={linkClass}>
+              {link.label}
+            </Link>
+          ))}
+          <Link href="/projects" className={linkClass}>
             Projects
           </Link>
-          <Link
-            href="/RESUME.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative inline-flex flex-col items-center border-b-2 border-transparent hover:border-black transition-all duration-300"
-          >
+          <Link href="/RESUME.pdf" target="_blank" rel="noopener noreferrer" className={linkClass}>
             Resume
           </Link>
         </nav>
+
         {/* Mobile Menu (Sheet) */}
         <Sheet>
           <SheetTrigger asChild>
-            <button className="md:hidden">
-              <MenuIcon size={40} />
+            <button
+              className="-mr-[calc(8*var(--u))] grid h-[calc(40*var(--u))] w-[calc(40*var(--u))] place-items-center lg:hidden"
+              aria-label="Open menu"
+            >
+              <MenuIcon strokeWidth={1.8} className="h-[calc(24*var(--u))] w-[calc(24*var(--u))]" />
             </button>
           </SheetTrigger>
-          <SheetContent side="left" className="fixed top-0 left-0 w-[200px] h-full bg-white shadow-lg border-r">
-            <div className="flex flex-col items-start mt-4">
+          <SheetContent side="left" className="fixed left-0 top-0 h-full w-[200px] border-r border-line bg-cream text-cocoa shadow-lg">
+            <div className="mt-4 flex flex-col items-start">
               <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-              <nav className="flex flex-col gap-6 mt-6">
+              <nav className="mt-6 flex flex-col gap-6">
+                {SECTION_LINKS.map((link) => (
+                  <SheetClose asChild key={link.id}>
+                    <Link href={link.href} onClick={(e) => scrollToSection(e, link.id)} className={sheetLinkClass}>
+                      {link.label}
+                    </Link>
+                  </SheetClose>
+                ))}
                 <SheetClose asChild>
-                  <Link
-                    href="/#about"
-                    onClick={(e) => {
-                      if (window.location.pathname !== '/') {
-                        return;
-                      }
-                      e.preventDefault();
-                      handleScroll("about");
-                    }}
-                    className="relative inline-flex flex-col items-center border-b-2 border-transparent hover:border-black transition-all duration-300"
-                  >
-                    About
-                  </Link>
-                </SheetClose>
-                <SheetClose asChild>
-                  <Link
-                    href="/projects"
-                    className="relative inline-flex flex-col items-center border-b-2 border-transparent hover:border-black transition-all duration-300"
-                  >
+                  <Link href="/projects" className={sheetLinkClass}>
                     Projects
                   </Link>
                 </SheetClose>
                 <SheetClose asChild>
-                  <Link
-                    href="/RESUME.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="relative inline-flex flex-col items-center border-b-2 border-transparent hover:border-black transition-all duration-300"
-                  >
+                  <Link href="/RESUME.pdf" target="_blank" rel="noopener noreferrer" className={sheetLinkClass}>
                     Resume
                   </Link>
                 </SheetClose>

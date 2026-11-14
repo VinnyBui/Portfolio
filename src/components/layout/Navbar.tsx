@@ -33,7 +33,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden gap-[calc(28*var(--u))] text-[calc(15*var(--u))] leading-normal lg:flex">
+        <nav className="hidden gap-[calc(28*var(--u))] text-[calc(16*var(--u))] leading-normal lg:flex">
           {SECTION_LINKS.map((link) => (
             <Link key={link.id} href={link.href} onClick={(e) => scrollToSection(e, link.id)} className={linkClass}>
               {link.label}

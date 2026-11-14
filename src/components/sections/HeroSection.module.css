@@ -20,7 +20,7 @@
 .name {
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: calc(17 * var(--u));
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.01em;
   text-align: center;
@@ -125,11 +125,11 @@
   }
 
   .name {
-    font-size: calc(30 * var(--u));
+    font-size: calc(26 * var(--u));
   }
 
   .word {
-    font-size: calc(268.8 * var(--u));
+    font-size: calc(238.8 * var(--u));
   }
 
   .row {

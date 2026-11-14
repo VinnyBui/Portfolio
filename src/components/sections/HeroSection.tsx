@@ -16,17 +16,6 @@ export default function HeroSection() {
           <span className="sr-only">, Portfolio</span>
         </h1>
 
-        <div className={styles.row}>
-          <p className={styles.where}>
-            Orange County, CA<span>React · Next.js · Python · AWS</span>
-          </p>
-          <p className={styles.intro}>
-            I build modern, responsive web apps with React, Next.js and Python, and automate the repetitive parts.
-          </p>
-          <Link href="/projects" className={styles.btn}>
-            See projects <span aria-hidden="true">→</span>
-          </Link>
-        </div>
       </div>
     </section>
   );

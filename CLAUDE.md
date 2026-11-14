@@ -22,6 +22,8 @@ Single-site Next.js 15 App Router portfolio (React 19, Tailwind 3, `motion`), de
 
 ## Gotchas
 
+- Styling: Tailwind by default. Use a co-located `*.module.css` only for bespoke, animation-heavy or mockup-port code where utilities would be harder to read (currently just `HeroSection.module.css`). Shared tokens stay in `tailwind.config.ts` / CSS variables.
+
 - Import animations from `motion/react` (the `framer-motion` package was removed).
 - Component files are PascalCase (`HeroSection.tsx`). The dev machine is Windows (case-insensitive), so after renaming a file by case, check `git ls-files` shows the new casing, or Vercel's Linux build will fail.
 - Stay on Next 15 / Tailwind 3 / TypeScript 5 unless asked to upgrade. `npm audit` reports a PostCSS advisory bundled in Next 15 that only the Next 16 upgrade fixes.

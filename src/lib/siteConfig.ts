@@ -1,7 +1,7 @@
 export const site = {
   name: "Vinh Bui",
   resume: "/RESUME.pdf",
-  github: "https://github.com/VinnyBui?tab=repositories",
+  github: "https://github.com/VinnyBui",
   linkedin: "https://www.linkedin.com/in/vinhbui5",
 };
 

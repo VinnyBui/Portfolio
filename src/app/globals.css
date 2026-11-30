@@ -2,8 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --soft: 122 94 85;
+  --rule: 69 40 38;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
+  transition: background-color 600ms ease, color 600ms ease;
+}
+
+body.theme-espresso {
+  --soft: 205 186 168;
+  --rule: 245 239 230;
+  background-color: #2a1715;
+  color: #f5efe6;
 }
 
 html {
@@ -98,4 +113,79 @@ html {
 [data-cup-played] .cup-steam,
 [data-cup-played] .line-cup {
   animation: none;
+}
+
+.reveal-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.reveal-rise {
+  display: block;
+}
+
+[data-motion] [data-reveal] .reveal-rise {
+  transform: translateY(110%);
+  transition: transform 800ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+[data-motion] [data-reveal] .reveal-dot {
+  opacity: 0;
+  transition: opacity 250ms ease;
+  transition-delay: calc(var(--i, 0) * 70ms + 550ms);
+}
+[data-motion] [data-reveal] .reveal-up,
+[data-motion] .reveal-up[data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+[data-motion] [data-reveal] .reveal-wipe {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 800ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms + 100ms);
+}
+[data-motion] [data-reveal] .reveal-line::before,
+[data-motion] .reveal-line[data-reveal]::before {
+  transform: scaleX(0);
+  transition: transform 800ms var(--ease-out);
+}
+
+[data-motion] [data-revealed] .reveal-rise,
+[data-motion] [data-revealed] .reveal-up,
+[data-motion] .reveal-up[data-revealed],
+[data-motion] [data-revealed].reveal-line::before {
+  transform: none;
+}
+[data-motion] [data-revealed] .reveal-dot,
+[data-motion] [data-revealed] .reveal-up,
+[data-motion] .reveal-up[data-revealed] {
+  opacity: 1;
+}
+[data-motion] [data-revealed] .reveal-wipe {
+  clip-path: inset(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] [data-reveal] .reveal-rise,
+  [data-motion] [data-reveal] .reveal-up,
+  [data-motion] .reveal-up[data-reveal] {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+  [data-motion] [data-reveal] .reveal-rise {
+    opacity: 0;
+  }
+  [data-motion] [data-revealed] .reveal-rise {
+    opacity: 1;
+  }
+  [data-motion] [data-reveal] .reveal-wipe {
+    clip-path: none;
+  }
+  [data-motion] [data-reveal] .reveal-line::before,
+  [data-motion] .reveal-line[data-reveal]::before {
+    transform: none;
+  }
 }

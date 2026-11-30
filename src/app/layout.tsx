@@ -19,7 +19,7 @@ const sans = Bricolage_Grotesque({
 
 export const metadata = {
   title: "Vinh Bui | Portfolio",
-  description: "Welcome to my personal portfolio showcasing my work.",
+  description: "Vinh Bui is a software engineer. See his experience, projects and résumé.",
 };
 
 export default function RootLayout({
@@ -28,7 +28,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if("IntersectionObserver" in window)document.documentElement.dataset.motion=""`,
+          }}
+        />
+      </head>
       <body className="flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-1">

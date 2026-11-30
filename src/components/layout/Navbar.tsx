@@ -1,14 +1,14 @@
 "use client";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { MenuIcon } from "lucide-react";
 import { Sheet, SheetTrigger, SheetContent, SheetClose, SheetTitle } from "@/components/ui/sheet";
 import Link from "next/link";
 
 const linkClass =
-  "relative inline-flex flex-col items-center border-b-2 border-transparent hover:border-cocoa transition-all duration-300";
+  "relative inline-flex flex-col items-center border-b-2 border-transparent [@media(hover:hover)]:hover:border-current transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
 
 const sheetLinkClass =
-  "relative inline-flex flex-col items-center border-b-2 border-transparent text-[15px] hover:border-cocoa transition-all duration-300";
+  "relative inline-flex flex-col items-center border-b-2 border-transparent text-[15px] [@media(hover:hover)]:hover:border-cocoa transition-colors duration-200";
 
 const SECTION_LINKS = [
   { href: "/#about", id: "about", label: "About" },
@@ -16,17 +16,74 @@ const SECTION_LINKS = [
   { href: "/#projects", id: "projects", label: "Projects" },
 ];
 
+const MIN_SCROLL_DELTA = 4;
+
 const Navbar = () => {
+  const headerRef = useRef<HTMLElement>(null);
+  const holdHiddenRef = useRef(false);
+  const holdTimerRef = useRef<number | undefined>(undefined);
+
+  const setHidden = (hidden: boolean) => {
+    const header = headerRef.current;
+    if (!header) return;
+    if (hidden) header.dataset.hidden = "";
+    else delete header.dataset.hidden;
+  };
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const header = headerRef.current;
+      if (!header) return;
+      const y = Math.max(window.scrollY, 0);
+      if (y <= header.offsetHeight) {
+        setHidden(false);
+        lastY = y;
+        return;
+      }
+      const delta = y - lastY;
+      if (Math.abs(delta) < MIN_SCROLL_DELTA) return;
+      lastY = y;
+      if (delta > 0) setHidden(true);
+      else if (!holdHiddenRef.current) setHidden(false);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     if (window.location.pathname !== "/") {
       return;
     }
     e.preventDefault();
+    holdHiddenRef.current = true;
+    setHidden(true);
+    const release = () => {
+      holdHiddenRef.current = false;
+    };
+    if ("onscrollend" in window) window.addEventListener("scrollend", release, { once: true });
+    window.clearTimeout(holdTimerRef.current);
+    holdTimerRef.current = window.setTimeout(release, 1500);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <header className="mock-host text-cocoa">
+    <header
+      ref={headerRef}
+      onFocus={() => setHidden(false)}
+      className="mock-host sticky top-0 z-40 bg-[inherit] transition-transform duration-[250ms] ease-out-strong data-[hidden]:-translate-y-full data-[hidden]:duration-200 motion-reduce:transition-opacity motion-reduce:data-[hidden]:pointer-events-none motion-reduce:data-[hidden]:!translate-y-0 motion-reduce:data-[hidden]:opacity-0"
+    >
       <div className="mock-frame flex items-center justify-between p-[calc(20*var(--u))] lg:px-[calc(48*var(--u))] lg:py-[calc(26*var(--u))]">
         <Link href="/" className="font-serif text-[calc(26*var(--u))] leading-none no-underline">
           VB<span className="text-cherry">.</span>
@@ -49,7 +106,7 @@ const Navbar = () => {
         <Sheet>
           <SheetTrigger asChild>
             <button
-              className="-mr-[calc(8*var(--u))] grid h-[calc(40*var(--u))] w-[calc(40*var(--u))] place-items-center lg:hidden"
+              className="-mr-[calc(8*var(--u))] grid h-[calc(40*var(--u))] min-h-11 w-[calc(40*var(--u))] min-w-11 place-items-center lg:hidden"
               aria-label="Open menu"
             >
               <MenuIcon strokeWidth={1.8} className="h-[calc(24*var(--u))] w-[calc(24*var(--u))]" />

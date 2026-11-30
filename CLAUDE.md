@@ -12,7 +12,7 @@ No test suite. `npm run build` fails on lint or type errors; `npx tsc --noEmit` 
 Single-site Next.js 15 App Router portfolio (React 19, Tailwind 3, `motion`), deployed on Vercel (`@vercel/analytics` in the root layout). Path alias `@/*` → `src/*`.
 
 - Routes: `/` composes `HeroSection`, `AboutSection`, `ExperienceSection`, `ProjectsSection` (a drag/swipe carousel, `ProjectCarousel`) inside `src/app/page.tsx`; `/projects` is the grid of every project; `/projects/[id]` is statically generated from the `projects` array and calls `notFound()` for unknown ids (styled page in `src/app/not-found.tsx`).
-- Content is plain TypeScript, not a CMS or database: `src/lib/experienceData.ts` (grouped by year), `src/lib/projectsData.ts` (typed `Project` interface, string ids `"1"`, `"2"`, ...), and `src/lib/siteConfig.ts` (email/GitHub/LinkedIn/resume; the footer shows only links that are filled in). Project screenshots go in `images` (first one is the card and hero image); with none, a placeholder frame shows.
+- Content is plain TypeScript, not a CMS or database: `src/lib/experienceData.ts` (grouped by year), `src/lib/projectsData.ts` (typed `Project` interface, string ids `"1"`, `"2"`, ...), and `src/lib/siteConfig.ts` (GitHub/LinkedIn/resume; the footer shows only links that are filled in, and LinkedIn is its contact CTA; there is deliberately no email address on the site). Project screenshots go in `images` (first one is the card and hero image); with none, a placeholder frame shows.
 - `src/components/features/ScrollAnimations.tsx` renders nothing; it observes `id="experience-section"` and toggles `theme-espresso` on `<body>` while that section crosses the middle of the screen. Text below the hero inherits `color` and uses the `soft` / `rule` Tailwind colors (CSS vars that flip with the theme) so it stays readable on both backgrounds; don't hardcode `text-cocoa` there. Renaming that id silently breaks the effect.
 - Scroll reveals: groups carry `data-reveal`; children use `reveal-up`, `reveal-wipe`, `reveal-line` or `SectionHeading`'s mask, staggered with an inline `--i`. `RevealOnScroll` (mounted per page) adds `data-revealed` once in view. An inline script in `layout.tsx` sets `data-motion` on `<html>` before paint; without JS nothing is hidden. CSS lives in `globals.css`.
 - `src/components/ui/` holds shadcn-style primitives (`components.json`, style `new-york`) plus `SectionHeading`. `cn()` lives in `src/lib/utils.ts`.
@@ -37,7 +37,7 @@ This applies to bigger UI work only: new sections, pages or components, layout c
 
 For bigger UI work, follow these steps in order. Do not write production code until the mockup is approved.
 1. **Research on Mobbin first** (Mobbin MCP). Search for relevant screens and flows, and save picks to a collection for that section or page.
-2. **Mockup in a claude.ai Artifact.** Get the user's approval.
+2. **Mockups in a claude.ai Artifact.** Make 3-5 distinct options (different layouts or concepts, not minor variations), each as its own board on the same canvas. Get the user's pick and approval before moving on.
 3. **`impeccable`** audit/critique of the mockup.
 4. **`emil-design-eng`** polish pass.
 5. **`break-ui`** worst-case data check (long text, missing fields, zero items).

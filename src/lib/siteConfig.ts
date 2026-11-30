@@ -1,14 +1,11 @@
 export const site = {
   name: "Vinh Bui",
   resume: "/RESUME.pdf",
-  email: "",
-  github: "",
-  linkedin: "",
+  github: "https://github.com/VinnyBui?tab=repositories",
+  linkedin: "https://www.linkedin.com/in/vinhbui5",
 };
 
-export const contactLinks = [
+export const elsewhereLinks = [
   { label: "GitHub", href: site.github },
-  { label: "LinkedIn", href: site.linkedin },
-  { label: "Email", href: site.email ? `mailto:${site.email}` : "" },
   { label: "Resume", href: site.resume },
 ].filter((link) => link.href);

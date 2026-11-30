@@ -27,97 +27,52 @@ export interface Project {
 export const projects: Project[] = [
   { 
     id: "1", 
-    name: "Inventory Management System",
-    category: "Internal tool · ProNetworks",
+    name: "Inventory Management Platform",
+    category: "Freelance · ProNetworks",
     media: "",
     images: [],
-    demoDescription: "An admin-facing dashboard where authenticated users can securely create, edit, and delete inventory data.",
-    overviewDescription: "The Inventory Management System is a secure, real-time platform built for internal administrative use. It allows authorized personnel to manage inventory through authentication-protected access, enabling streamlined operations such as adding, updating, and deleting product data. The system prioritizes security, usability, and efficient data handling.",
-    technologies: ["Firebase", "Vite", "React"],
+    demoDescription: "A full-stack inventory platform tracking 20,000+ serialized hardware units, with role-based staff tools and a public catalog where customers can check availability.",
+    overviewDescription: "A full-stack inventory platform for ProNetworks that tracks more than 20,000 serialized hardware units by product, shelf location, and condition. Staff manage products, units, shipments, and returns behind role-based access, while a customer-facing website offers a searchable catalog so customers can check availability. It replaces the company's earlier Firebase system with a relational PostgreSQL schema on Supabase.",
+    technologies: ["Next.js", "TypeScript", "Supabase"],
     keyFeatures: [
-      "Add / Edit / Delete Products: Manage inventory with full CRUD functionality",
-      "Real-Time Stock Updates: Syncs immediately using Firebase Realtime Database",
-      "Search & Filter: Quickly locate products by name or category",
-      "Responsive UI: Clean and responsive design for desktop and mobile use",
-      "Authentication: Secure login system with Firebase Authentication"
+      "Serialized Unit Tracking: Every unit tracked by product, shelf location, and condition",
+      "Shipments & Returns: Records for units moving in and out of stock",
+      "Role-Based Access: Supabase Auth with row-level security and user roles",
+      "Customer Catalog: Public, searchable catalog so customers can check availability",
+      "Automated Backups: Daily database backups to AWS S3 through GitHub Actions"
     ],
     techStack: {
-      frontend: ["React", "TailwindCSS", "Vite", "Motion"],
-      backend: ["Firebase (Firestore & Authentication)"],
-      deployment: ["Firebase Hosting"]
+      frontend: ["Next.js", "TypeScript", "TailwindCSS"],
+      backend: ["Supabase (PostgreSQL, Auth, Row-Level Security)"],
+      deployment: ["Vercel", "GitHub Actions", "AWS S3 (backups)"]
     },
     role: {
       title: "Sole developer",
-      description: "Sole developer responsible for architecting and delivering the company's entire inventory management system from the ground up:",
+      description: "Sole developer responsible for designing and building the platform end to end:",
       responsibilities: [
-        "Designed and built the complete system architecture, including database schema, authentication, and all business logic",
-        "Developed the full admin dashboard UI with React and TailwindCSS, enabling staff to manage inventory through a clean, role-protected interface",
-        "Integrated Firebase Realtime Database to support live inventory sync across sessions without page refreshes",
-        "Implemented secure user authentication with Firebase Auth and route-level access control to restrict the system to authorized personnel",
-        "Deployed and maintained the application on Firebase Hosting, ensuring reliability for day-to-day business operations"
+        "Designed and built the full-stack platform with Next.js, TypeScript, Supabase/PostgreSQL, and Vercel",
+        "Structured a new database schema for products, serialized units, shipments, and returns, replacing the previous Firebase document model",
+        "Secured the app with Supabase Auth, row-level security, and user roles",
+        "Automated daily database backups to AWS S3 through GitHub Actions",
+        "Added a customer-facing website with a searchable catalog so customers can check availability"
       ]
     },
     challenges: [
-      "Designing the data model from scratch required defining the full structure of each entity. Translating these relational concepts into Firestore's document-based model deepened my understanding of NoSQL schema design and its performance trade-offs",
-      "Managing application state across multiple components introduced complexity early on; resolving this led to a more disciplined approach to React state management and a stronger emphasis on modular, reusable component design",
-      "Implementing authentication and route-level access control was a new challenge that required understanding both Firebase Auth's lifecycle and React Router's guard patterns to ensure only authorized users could access sensitive areas of the system",
+      "Moving from Firestore's document model to a relational PostgreSQL schema meant rethinking how products, units, shipments, and returns relate to each other",
     ],
     futureImprovements: [
-      "Export inventory reports to CSV",
+      "Automatically cross-reference unit serial numbers against Cisco's coverage tools to confirm each device's warranty or support contract is still active",
       "Add barcode scanning support via device camera"
     ]
   },
   { 
     id: "2", 
-    name: "Portfolio",
-    category: "Personal site",
-    media: "",
-    images: [],
-    demoDescription: "A personal developer portfolio showcasing projects, skills, and experience through an interactive and responsive UI.",
-    overviewDescription: "This personal portfolio website is built to highlight my work as a developer. It features an elegant, responsive design and includes sections for featured projects, technologies, and contact information. The site is optimized for performance and accessibility, and it integrates modern web technologies to create a smooth user experience.",
-    overviewLink: "https://www.vinhbui.dev/",
-    technologies: ["Next.js", "TypeScript", "TailwindCSS"],
-    keyFeatures: [
-      "Responsive Design: Optimized for all device sizes",
-      "Interactive UI: Smooth animations and transitions",
-      "Project Showcase: Detailed project pages with demos",
-      "Performance Optimized: Fast loading and smooth interactions",
-      "SEO Friendly: Built with best practices for search engines"
-    ],
-    techStack: {
-      frontend: ["Next.js", "TypeScript", "TailwindCSS", "Motion"],
-      backend: ["N/A"],
-      deployment: ["Vercel"]
-    },
-    role: {
-      title: "Designer and developer",
-      description: "Sole designer and developer responsible for conceiving, building, and deploying this portfolio from scratch:",
-      responsibilities: [
-        "Architected the full site structure using Next.js App Router, establishing routing, layout, and page organization from the ground up",
-        "Designed and implemented the complete UI/UX, including responsive layouts, typography, and a consistent visual identity across all sections",
-        "Integrated Framer Motion to build fluid page transitions and scroll-driven animations that enhance the overall user experience",
-        "Optimized for performance",
-        "Deployed and maintained the site on Vercel"
-      ]
-    },
-    challenges: [
-      "Adopting Next.js App Router, understanding server components, layout nesting, and the new data-fetching patterns took deliberate effort to apply correctly",
-      "Implementing cohesive, performant animations across the site",
-    ],
-    futureImprovements: [
-      "Add dark mode support",
-      "Implement more animations and transitions",
-      "Add an interactive chatbot"
-    ]
-  },
-  { 
-    id: "3", 
     name: "SilkLash Nbrow",
-    category: "Client website",
+    category: "Freelance - Client website",
     media: "",
     images: [],
     demoDescription: "A modern, mobile-responsive website designed to help a local lash technician showcase services, attract new clients, and grow her beauty business.",
-    overviewDescription: "SilkLash Nbrow is a clean and elegant business website built for a local lash technician to establish an online presence and attract clientele. The site highlights services, pricing, and contact information, with a strong focus on mobile usability and SEO optimization to drive local discovery. Designed with simplicity and professionalism in mind, it enables potential clients to quickly learn about offerings and book appointments.",
+    overviewDescription: "SilkLash Nbrow is an elegant business website built for a local lash technician to establish an online presence and attract clientele. The site highlights services, pricing, and contact information, with a strong focus on mobile usability and SEO optimization to drive local discovery. Designed with simplicity and professionalism in mind, it enables potential clients to quickly learn about offerings and book appointments.",
     overviewLink: "https://www.silklashnbrow.com/",
     technologies: ["Next.js", "TypeScript", "Vercel"],
     keyFeatures: [
@@ -142,13 +97,11 @@ export const projects: Project[] = [
       ]
     },
     challenges: [
-      "Working directly with a client for the first time and translating informal, non-technical feedback into concrete design and functionality decisions",
+      "Working directly with a client and translating informal, non-technical feedback into concrete design and functionality decisions",
       "Designing a visually appealing site without a provided design system or brand guidelines, balancing the client's preferences with sound UI principles",
-      "Incorporating animations and transitions in a way that felt polished"
+      "Implement a book system that is easy for clients to use while also being simple for the client to manage and maintain"
     ],
     futureImprovements: [
-      "Add online booking system integration",
-      "Implement customer reviews section",
     ]
   },
 ];

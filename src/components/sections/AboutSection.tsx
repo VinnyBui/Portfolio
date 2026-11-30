@@ -1,121 +1,36 @@
-"use client";
+import SectionHeading from "@/components/ui/SectionHeading";
 
-import React from "react";
-import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
-import Image from "next/image";
-import {
-  SiFirebase,
-  SiReact,
-  SiNextdotjs,
-  SiVite,
-  SiTailwindcss,
-  SiJavascript,
-  SiTypescript,
-  SiPython,
-  SiCplusplus,
-  SiGit,
-  SiGithub,
-  SiSupabase,
-} from "react-icons/si";
-import { FaAws } from "react-icons/fa";
-import { VscVscode } from "react-icons/vsc";
-import { motion } from "motion/react";
-const items = [
-  {
-    title: "About Me",
-    description: (
-      <div>
-        <p>
-          Hello, my name is Vinh Bui, a <strong>software engineer</strong> based in Orange County, with a passion for building efficient and impactful web applications. I specialize in <strong>web development</strong> and enjoy building <strong>modern, responsive web applications</strong>. I also have experience in <strong>automation</strong>, <strong>scripting</strong>, and enjoy solving real-world problems through code.<br/><br/>
-        </p>
-        <p>
-          My expertise includes <strong>React</strong>, <strong>Next.js</strong>, <strong>Firebase</strong>, and <strong>Python</strong>, and I&apos;m actively expanding my skills with <strong>AWS</strong>. I also have hands-on experience automating network configurations for <strong>Cisco</strong> devices. I'm always eager to learn, grow, and tackle new challenges in software development, automation, and data-driven solutions.
-        </p>
-      </div>
-    ),
-    className: "md:col-span-2 md:row-span-1",
-  },
-  {
-    title: "Skills/Software",
-    description: (
-      <>
-        <strong>Languages & Frameworks:</strong> <br />
-        <div className="flex items-center gap-3 mt-2 flex-wrap">
-          <SiJavascript size={24} title="JavaScript" />
-          <SiTypescript size={24} title="TypeScript" />
-          <SiPython size={24} title="Python" />
-          <SiCplusplus size={24} title="C++" />
-          <SiNextdotjs size={24} title="Next.js" />
-        </div>
-
-        <strong className="block mt-3">Frontend:</strong>
-        <div className="flex items-center gap-3 mt-2 flex-wrap">
-          <SiReact size={24} title="React" />
-          <SiVite  size={24} title="Vite" />
-          <SiNextdotjs size={24} title="Next.js" />
-          <SiTailwindcss size={24} title="Tailwind CSS" />
-        </div>
-
-        <strong className="block mt-3">Backend & Cloud:</strong>
-        <div className="flex items-center gap-3 mt-2 flex-wrap">
-          <SiFirebase size={24} title="Firebase (Firestore, Auth)" />
-          <SiSupabase size={24} title="Supabase" />
-          <FaAws size={24} title="AWS (Learning)" />
-        </div>    
-
-        <strong className="block mt-3">Tools:</strong>
-        <div className="flex items-center gap-3 mt-2 flex-wrap">
-          <SiGit size={24} title="Git" />
-          <SiGithub size={24} title="GitHub" />
-          <VscVscode size={24} title="VS Code" />
-        </div>
-
-        <strong className="block mt-3">Soft Skills:</strong> Agile / Scrum, Leadership, Problem Solving, Time Management, Bilingual (Vietnamese)
-      </>
-    ),
-    className: "md:col-span-1 md:row-span-1",
-  },
-  {
-    title: "Hobbies",
-    description: (
-      <div className="flex flex-col md:flex-row items-center md:items-start">
-        <p>
-          A few of my hobbies are going to the gym, playing games, and cafe hopping. I enjoy exploring new cafes around my area and trying out different drinks. This hobby led me to start making matcha at home and it has become one of my go-to pastimes.
-        </p>
-        <Image
-          className=" w-[200px] h-auto"
-          src="/hobby.png"
-          alt="hobby"
-          width={200}
-          height={200}
-          priority
-        />
-      </div>
-    ),
-    className: "md:col-span-2",
-  }
-  
+const FACTS = [
+  { label: "Based in", value: "Orange County, CA" },
+  { label: "Works with", value: "React, Next.js, TypeScript, Firebase" },
+  { label: "Also", value: "Python, AWS, Flutter, Tailwind" },
 ];
 
 export default function AboutSection() {
   return (
-    <motion.section 
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ amount: 0.4, once: true }}
-      transition={{ duration: 0.5, ease: "easeInOut" }}
-      id="about"
-    >
-      <BentoGrid className="max-w-6xl mx-auto md:auto-rows-[20rem] p-10">
-        {items.map((item, i) => (
-          <BentoGridItem
-            key={i}
-            title={item.title}
-            description={item.description}
-            className={item.className}
-          />
-        ))}
-      </BentoGrid>
-    </motion.section>
+    <section id="about" className="scroll-mt-12 py-[clamp(72px,10vw,136px)]">
+      <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-x-12 gap-y-8 px-5 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <SectionHeading className="text-[clamp(44px,6vw,72px)]">About</SectionHeading>
+
+        <div data-reveal>
+          <p className="reveal-up max-w-[22em] text-balance font-serif text-[clamp(26px,3.2vw,36px)] leading-[1.2]">
+            I&apos;m a software engineer who likes building tools people use every day.
+          </p>
+          <p className="reveal-up mt-5 max-w-[60ch] text-[17px] leading-relaxed" style={{ "--i": 1 } as React.CSSProperties}>
+            At ProNetworks I built the inventory system the staff runs on, from the database to the
+            dashboard. I&apos;ve also taught programming to K–12 students, which made me better at
+            explaining hard things simply.
+          </p>
+          <dl className="mt-9 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-rule/20 pt-5 sm:grid-cols-3">
+            {FACTS.map((fact, i) => (
+              <div key={fact.label} className="reveal-up min-w-0" style={{ "--i": i + 2 } as React.CSSProperties}>
+                <dt className="text-xs uppercase tracking-[0.08em] text-soft">{fact.label}</dt>
+                <dd className="mt-1">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
   );
 }

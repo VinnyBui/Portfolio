@@ -13,6 +13,7 @@ const sheetLinkClass =
 const SECTION_LINKS = [
   { href: "/#about", id: "about", label: "About" },
   { href: "/#experience-section", id: "experience-section", label: "Experience" },
+  { href: "/#projects", id: "projects", label: "Projects" },
 ];
 
 const Navbar = () => {
@@ -39,9 +40,6 @@ const Navbar = () => {
               {link.label}
             </Link>
           ))}
-          <Link href="/projects" className={linkClass}>
-            Projects
-          </Link>
           <Link href="/RESUME.pdf" target="_blank" rel="noopener noreferrer" className={linkClass}>
             Resume
           </Link>
@@ -68,11 +66,6 @@ const Navbar = () => {
                     </Link>
                   </SheetClose>
                 ))}
-                <SheetClose asChild>
-                  <Link href="/projects" className={sheetLinkClass}>
-                    Projects
-                  </Link>
-                </SheetClose>
                 <SheetClose asChild>
                   <Link href="/RESUME.pdf" target="_blank" rel="noopener noreferrer" className={sheetLinkClass}>
                     Resume

@@ -1,6 +1,7 @@
 export interface Project {
   id: string;
   name: string;
+  category: string;
   media: string;
   images: string[];
   demoDescription: string;
@@ -14,6 +15,7 @@ export interface Project {
     deployment: string[];
   };
   role: {
+    title: string;
     description: string;
     responsibilities: string[];
   };
@@ -25,7 +27,8 @@ export interface Project {
 export const projects: Project[] = [
   { 
     id: "1", 
-    name: "Inventory Management System", 
+    name: "Inventory Management System",
+    category: "Internal tool · ProNetworks",
     media: "",
     images: [],
     demoDescription: "An admin-facing dashboard where authenticated users can securely create, edit, and delete inventory data.",
@@ -39,11 +42,12 @@ export const projects: Project[] = [
       "Authentication: Secure login system with Firebase Authentication"
     ],
     techStack: {
-      frontend: ["React", "TailwindCSS", "Vite", "Framer Motion"],
+      frontend: ["React", "TailwindCSS", "Vite", "Motion"],
       backend: ["Firebase (Firestore & Authentication)"],
       deployment: ["Firebase Hosting"]
     },
     role: {
+      title: "Sole developer",
       description: "Sole developer responsible for architecting and delivering the company's entire inventory management system from the ground up:",
       responsibilities: [
         "Designed and built the complete system architecture, including database schema, authentication, and all business logic",
@@ -65,7 +69,8 @@ export const projects: Project[] = [
   },
   { 
     id: "2", 
-    name: "Portfolio", 
+    name: "Portfolio",
+    category: "Personal site",
     media: "",
     images: [],
     demoDescription: "A personal developer portfolio showcasing projects, skills, and experience through an interactive and responsive UI.",
@@ -80,11 +85,12 @@ export const projects: Project[] = [
       "SEO Friendly: Built with best practices for search engines"
     ],
     techStack: {
-      frontend: ["Next.js", "TypeScript", "TailwindCSS", "Framer Motion"],
+      frontend: ["Next.js", "TypeScript", "TailwindCSS", "Motion"],
       backend: ["N/A"],
       deployment: ["Vercel"]
     },
     role: {
+      title: "Designer and developer",
       description: "Sole designer and developer responsible for conceiving, building, and deploying this portfolio from scratch:",
       responsibilities: [
         "Architected the full site structure using Next.js App Router, establishing routing, layout, and page organization from the ground up",
@@ -106,7 +112,8 @@ export const projects: Project[] = [
   },
   { 
     id: "3", 
-    name: "SilkLash Nbrow", 
+    name: "SilkLash Nbrow",
+    category: "Client website",
     media: "",
     images: [],
     demoDescription: "A modern, mobile-responsive website designed to help a local lash technician showcase services, attract new clients, and grow her beauty business.",
@@ -120,11 +127,12 @@ export const projects: Project[] = [
       "Fast Performance: Quick loading and smooth navigation"
     ],
     techStack: {
-      frontend: ["Next.js", "TypeScript", "TailwindCSS", "Framer Motion"],
+      frontend: ["Next.js", "TypeScript", "TailwindCSS", "Motion"],
       backend: ["N/A"],
       deployment: ["Vercel"]
     },
     role: {
+      title: "Sole developer",
       description: "Sole developer responsible for designing and delivering a complete client-facing business website from concept to launch:",
       responsibilities: [
         "Translated the client's brand and business needs into a clean, professional visual design with no prior design assets provided",

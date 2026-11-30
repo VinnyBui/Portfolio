@@ -19,7 +19,7 @@ const sans = Bricolage_Grotesque({
 
 export const metadata = {
   title: "Vinh Bui | Portfolio",
-  description: "Vinh Bui is a software engineer. See his experience, projects and résumé.",
+  description: "Vinh Bui's portfolio.",
 };
 
 export default function RootLayout({

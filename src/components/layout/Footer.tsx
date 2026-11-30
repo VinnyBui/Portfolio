@@ -11,36 +11,18 @@ const arrowNudge =
 const press = "transition-transform duration-150 ease-out-strong active:scale-[0.98]";
 
 export default function Footer() {
-  const hasCta = Boolean(site.linkedin);
-
   return (
     <footer id="contact" className="border-t border-rule/20">
       <div className="mx-auto max-w-[1120px] px-5 pt-12 sm:pt-[72px]">
         <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-12">
-          {hasCta && (
-            <div className="min-w-0 md:col-span-8">
-              <h2 className="font-serif text-[length:clamp(40px,16vw,60px)] font-normal leading-[0.98] tracking-[-0.01em] sm:text-[88px]">
-                Let&apos;s work
-                <br />
-                together<span className="text-cherry">.</span>
-              </h2>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group mt-7 inline-flex min-h-11 max-w-full origin-left items-center gap-2.5 border-b-2 border-current pb-1 text-[20px] no-underline sm:mt-9 sm:gap-3 sm:text-[26px] ${press} ${focusRing}`}
-              >
-                <span>
-                  Message me on LinkedIn
-                  <span className="sr-only"> (opens in new tab)</span>
-                </span>
-                <ArrowUpRight strokeWidth={1.8} className={`h-[18px] w-[18px] sm:h-[22px] sm:w-[22px] ${arrowNudge}`} aria-hidden />
-              </a>
-            </div>
-          )}
+          <h2 className="min-w-0 font-serif text-[length:clamp(40px,16vw,60px)] font-normal leading-[0.98] tracking-[-0.01em] sm:text-[88px] md:col-span-8">
+            Let&apos;s work
+            <br />
+            together<span className="text-cherry">.</span>
+          </h2>
 
           {elsewhereLinks.length > 0 && (
-            <ul className={`min-w-0 border-t border-rule/20 md:col-span-4 md:self-end ${hasCta ? "" : "md:col-start-9"}`}>
+            <ul className="min-w-0 border-t border-rule/20 md:col-span-4 md:self-end">
               {elsewhereLinks.map((link) => {
                 const external = /^https?:/.test(link.href) || link.href.endsWith(".pdf");
                 return (
@@ -48,7 +30,7 @@ export default function Footer() {
                     <a
                       href={link.href}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className={`group flex min-h-14 items-center justify-between gap-4 text-[20px] no-underline ${focusRing}`}
+                      className={`group flex min-h-14 items-center justify-between gap-4 text-[20px] no-underline ${press} ${focusRing}`}
                     >
                       <span>
                         {link.label}

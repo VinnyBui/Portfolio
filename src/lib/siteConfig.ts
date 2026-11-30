@@ -7,5 +7,6 @@ export const site = {
 
 export const elsewhereLinks = [
   { label: "GitHub", href: site.github },
+  { label: "LinkedIn", href: site.linkedin },
   { label: "Resume", href: site.resume },
 ].filter((link) => link.href);

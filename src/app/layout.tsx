@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import "./globals.css";
 import Footer from "@/components/layout/Footer";
@@ -17,9 +18,18 @@ const sans = Bricolage_Grotesque({
   display: "swap",
 });
 
-export const metadata = {
-  title: "Vinh Bui | Portfolio",
-  description: "Vinh Bui's portfolio.",
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.vinhbui.dev"),
+  title: "Vinh Bui | Software Engineer",
+  description:
+    "Vinh Bui is a software engineer in Orange County, CA building full-stack web apps with React, Next.js, TypeScript and Supabase.",
+  openGraph: {
+    title: "Vinh Bui | Software Engineer",
+    description: "Full-stack web apps with React, Next.js, TypeScript and Supabase.",
+    url: "/",
+    siteName: "Vinh Bui",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

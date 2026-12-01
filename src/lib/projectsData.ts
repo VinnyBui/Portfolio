@@ -38,7 +38,8 @@ export const projects: Project[] = [
       "/projects/pronetworks/05.jpg"
     ],
     demoDescription: "A full-stack inventory platform tracking 20,000+ serialized hardware units, with role-based staff tools and a public catalog where customers can check availability.",
-    overviewDescription: "A full-stack inventory platform for ProNetworks that tracks more than 20,000 serialized hardware units by product, shelf location, and condition. Staff manage products, units, shipments, and returns behind role-based access, while a customer-facing website offers a searchable catalog so customers can check availability. It replaces the company's earlier Firebase system with a relational PostgreSQL schema on Supabase.",
+    overviewDescription: "ProNetworks buys and resells Cisco networking hardware, and every unit has its own serial number, shelf, and condition. In 2024 I built their first inventory system on Firebase. As stock grew past 20,000 units, the document model made it hard to answer simple questions like which units of a product are on which shelf, or what came back in a return. I rebuilt the platform from scratch on Supabase with a relational PostgreSQL schema, role-based staff tools, and a public catalog so customers can check availability themselves.",
+    overviewLink: "https://www.we-buy-cisco.com/",
     technologies: ["Next.js", "TypeScript", "Supabase"],
     keyFeatures: [
       "Serialized Unit Tracking: Every unit tracked by product, shelf location, and condition",
@@ -48,7 +49,7 @@ export const projects: Project[] = [
       "Automated Backups: Daily database backups to AWS S3 through GitHub Actions"
     ],
     techStack: {
-      frontend: ["Next.js", "TypeScript", "TailwindCSS"],
+      frontend: ["Next.js", "TypeScript", "Tailwind CSS"],
       backend: ["Supabase (PostgreSQL, Auth, Row-Level Security)"],
       deployment: ["Vercel", "GitHub Actions", "AWS S3 (backups)"]
     },
@@ -56,15 +57,17 @@ export const projects: Project[] = [
       title: "Sole developer",
       description: "Sole developer responsible for designing and building the platform end to end:",
       responsibilities: [
-        "Designed and built the full-stack platform with Next.js, TypeScript, Supabase/PostgreSQL, and Vercel",
-        "Structured a new database schema for products, serialized units, shipments, and returns, replacing the previous Firebase document model",
-        "Secured the app with Supabase Auth, row-level security, and user roles",
-        "Automated daily database backups to AWS S3 through GitHub Actions",
-        "Added a customer-facing website with a searchable catalog so customers can check availability"
+        "A relational data model where each serialized unit belongs to a product and carries its own shelf location and condition, so staff can find any unit in seconds",
+        "Shipment and return records that move units in and out of stock, keeping counts accurate without manual tallies",
+        "Staff tools behind Supabase Auth, with row-level security enforcing what each role can see and change at the database level, not just in the UI",
+        "A public, searchable catalog that reads from the same database, so customers see live availability without contacting sales",
+        "Daily database backups to AWS S3, run on a schedule by GitHub Actions"
       ]
     },
     challenges: [
       "Moving from Firestore's document model to a relational PostgreSQL schema meant rethinking how products, units, shipments, and returns relate to each other",
+      "Writing row-level security policies so each staff role only reaches the data it needs, while the public catalog can read availability without exposing internal records",
+      "This was my first time using AWS: setting up an S3 bucket, scoping credentials to only what the backup job needed, and wiring it into a scheduled GitHub Actions workflow",
     ],
     futureImprovements: [
       "Automatically cross-reference unit serial numbers against Cisco's coverage tools to confirm each device's warranty or support contract is still active",
@@ -74,7 +77,7 @@ export const projects: Project[] = [
   { 
     id: "2", 
     name: "SilkLash Nbrow",
-    category: "Freelance - Client website",
+    category: "Freelance · Client website",
     media: "",
     images: [
       "/projects/silklash/01.jpg",
@@ -85,17 +88,17 @@ export const projects: Project[] = [
       "/projects/silklash/06.jpg"
     ],
     demoDescription: "A modern, mobile-responsive website designed to help a local lash technician showcase services, attract new clients, and grow her beauty business.",
-    overviewDescription: "SilkLash Nbrow is an elegant business website built for a local lash technician to establish an online presence and attract clientele. The site highlights services, pricing, and contact information, with a strong focus on mobile usability and SEO optimization to drive local discovery. Designed with simplicity and professionalism in mind, it enables potential clients to quickly learn about offerings and book appointments.",
+    overviewDescription: "SilkLash Nbrow is a business website for a local lash technician who had no online presence. It presents her services, pricing, and contact details, and is built mobile-first. Search-friendly pages help people nearby discover the studio, and a booking page lets them schedule an appointment.",
     overviewLink: "https://www.silklashnbrow.com/",
-    technologies: ["Next.js", "TypeScript", "Vercel"],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
     keyFeatures: [
       "Mobile-First Design: Optimized for all devices",
       "Service Showcase: Clear presentation of beauty services",
-      "Contact Integration: Easy appointment booking system",
+      "Online Booking: Clients schedule appointments directly on the site",
       "Fast Performance: Quick loading and smooth navigation"
     ],
     techStack: {
-      frontend: ["Next.js", "TypeScript", "TailwindCSS", "Motion"],
+      frontend: ["Next.js", "TypeScript", "Tailwind CSS", "Motion"],
       backend: ["N/A"],
       deployment: ["Vercel"]
     },
@@ -104,15 +107,15 @@ export const projects: Project[] = [
       description: "Sole developer responsible for designing and delivering a complete client-facing business website from concept to launch:",
       responsibilities: [
         "Translated the client's brand and business needs into a clean, professional visual design with no prior design assets provided",
-        "Built the full site with Next.js and TailwindCSS, implementing responsive layouts optimized for mobile-first browsing",
-        "Integrated contact and appointment inquiry functionality to enable potential clients to reach out directly through the site",
+        "Built the full site with Next.js and Tailwind CSS, implementing responsive layouts optimized for mobile-first browsing",
+        "Integrated an online booking flow so clients can schedule appointments directly through the site, with no back-and-forth messaging",
         "Deployed and handed off the site on Vercel, ensuring a stable production environment the client could rely on"
       ]
     },
     challenges: [
       "Working directly with a client and translating informal, non-technical feedback into concrete design and functionality decisions",
       "Designing a visually appealing site without a provided design system or brand guidelines, balancing the client's preferences with sound UI principles",
-      "Implement a book system that is easy for clients to use while also being simple for the client to manage and maintain"
+      "Implementing a booking system that is easy for customers to use and simple for the owner to manage"
     ],
     futureImprovements: [
     ]

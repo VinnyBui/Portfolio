@@ -3,7 +3,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 const FACTS = [
   { label: "Based in", value: "Orange County, CA" },
   { label: "Works with", value: "React, Next.js, TypeScript, Supabase" },
-  { label: "Also", value: "Python, AWS, Flutter, Tailwind" },
+  { label: "Also worked with", value: "Python, AWS, Flutter, Tailwind CSS" },
 ];
 
 export default function AboutSection() {
@@ -17,7 +17,7 @@ export default function AboutSection() {
             I&apos;m a software engineer who builds whole products, from the database schema to the screen.
           </p>
           <p className="reveal-up mt-5 max-w-[60ch] text-[17px] leading-relaxed" style={{ "--i": 1 } as React.CSSProperties}>
-            Hello and welcome! My name is Vinh and I&apos;m a software engineer with experience building full-stack web applications. I graduated from California State University, Fullerton with a B.S. in Computer Science and have gained experience working through the full cycle of a product development. I take pride in writing clean, scalable code and have a sharp eye for litte details that help enchants the user experience.
+            Hello! I graduated from California State University, Fullerton with a B.S. in Computer Science and have gained experience working through the full product development cycle. I take pride in writing clean, scalable code and have a sharp eye for the little details that enhance the user experience.
           </p>
           <p className="reveal-up mt-4 max-w-[60ch] text-[17px] leading-relaxed" style={{ "--i": 2 } as React.CSSProperties}>
             Currently, I'm looking for a full-time software engineering role where I can contribute and grow as a developer. I&apos;m particularly interested in roles that involve building frontend applications with React and Next.js, as well as working with databases and backend systems.

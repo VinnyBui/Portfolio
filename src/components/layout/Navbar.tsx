@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from "react";
 import { MenuIcon } from "lucide-react";
 import { Sheet, SheetTrigger, SheetContent, SheetClose, SheetTitle } from "@/components/ui/sheet";
 import Link from "next/link";
+import { site } from "@/lib/siteConfig";
 
 const linkClass =
   "relative inline-flex flex-col items-center border-b-2 border-transparent [@media(hover:hover)]:hover:border-current transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current";
@@ -97,7 +98,7 @@ const Navbar = () => {
               {link.label}
             </Link>
           ))}
-          <Link href="/RESUME.pdf" target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <Link href={site.resume} target="_blank" rel="noopener noreferrer" className={linkClass}>
             Resume
           </Link>
         </nav>
@@ -124,7 +125,7 @@ const Navbar = () => {
                   </SheetClose>
                 ))}
                 <SheetClose asChild>
-                  <Link href="/RESUME.pdf" target="_blank" rel="noopener noreferrer" className={sheetLinkClass}>
+                  <Link href={site.resume} target="_blank" rel="noopener noreferrer" className={sheetLinkClass}>
                     Resume
                   </Link>
                 </SheetClose>

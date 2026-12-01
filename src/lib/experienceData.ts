@@ -72,8 +72,8 @@ export const experienceData: ExperienceYear[] = [
         description: "",
         responsibilities: [
           "Designed and delivered weekly coding lessons, enhancing students' ability to problem-solve like programmers through hands-on exercises.",
-          "Provided one-on-one coaching, leading to an improvement in Python proficiency among students",
-          "Taught and guided students in programming languages including Scratch, Python, HTML/CSS, and JavaScript, managing a class of up to 6 students",
+          "Provided one-on-one Python coaching alongside group lessons.",
+          "Taught Scratch, Python, HTML/CSS, and JavaScript to classes of up to 6 students.",
         ],
       },
     ],

@@ -1,187 +1,156 @@
-"use client"
-import { Project } from "@/lib/projectsData";
 import Link from "next/link";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { ExternalLink } from "lucide-react";
-import { FiGithub } from "react-icons/fi";
-import { motion } from "motion/react";
+import SectionHeading from "@/components/ui/SectionHeading";
+import ProjectShot from "@/components/features/ProjectShot";
+import type { Project } from "@/lib/projectsData";
 
-const getTechColor = (tech: string): string => {
-  switch (tech.toLowerCase()) {
-    case 'react':
-      return 'bg-blue-400 text-white';
-    case 'vite':
-      return 'bg-purple-500 text-white';
-    case 'firebase':
-      return 'bg-orange-400 text-white';
-    case 'python':
-      return 'bg-green-500 text-white';
-    case 'next.js':
-      return 'bg-black text-white';
-    case 'javascript':
-      return 'bg-yellow-400 text-black';
-    case 'vercel':
-      return 'bg-black text-white';
-    case 'typescript':
-      return 'bg-blue-500 text-white';
-    case 'aws':
-      return 'bg-orange-600 text-white';
-    default:
-      return 'bg-gray-100 text-gray-800';
-  }
+type Props = {
+  project: Project;
+  next?: Project;
 };
 
-interface ProjectContentProps {
-  project: Project;
+const realValues = (values: string[]) => values.filter((v) => v.trim() && v !== "N/A");
+
+function StoryBlock({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div
+      data-reveal
+      className="reveal-up grid grid-cols-1 gap-x-12 gap-y-4 border-t border-rule/20 py-9 md:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]"
+    >
+      <h2 className="font-serif text-[34px] font-normal leading-[1.1]">{title}</h2>
+      <div className="min-w-0 max-w-[62ch]">{children}</div>
+    </div>
+  );
 }
 
-export default function ProjectContent({ project }: ProjectContentProps) {
+function BulletList({ items }: { items: string[] }) {
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 100 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="max-w-screen-xl mx-auto px-20 py-8"
-    >
-      {/* Project Header */}
-      <div className="mb-8">
-        <h1 className="text-4xl md:text-6xl font-bold mb-10 font-boska">{project.name}</h1>
-        <div className="flex gap-2 flex-wrap">
-          {project.technologies?.map((tech, index) => (
-            <span 
-              key={index} 
-              className={`px-3 py-1 rounded-lg border border-black text-sm md:text-base ${getTechColor(tech)}`}
-            >
-              {tech}
-            </span>
-          ))}
+    <ul className="list-disc space-y-2.5 pl-[18px] marker:text-soft">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+export default function ProjectContent({ project, next }: Props) {
+  const stack = realValues([
+    ...project.techStack.frontend,
+    ...project.techStack.backend,
+    ...project.techStack.deployment,
+  ]);
+  const links = [
+    { label: "Live site", href: project.overviewLink },
+    { label: "GitHub", href: project.githubLink },
+  ].filter((link): link is { label: string; href: string } => Boolean(link.href));
+  const [lead, ...rest] = project.images;
+  const gallery = project.media ? project.images : rest;
+  const galleryOffset = project.media ? 1 : 2;
+
+  return (
+    <div className="mx-auto max-w-[1120px] px-5">
+      <div className="pb-11 pt-10">
+        <Link href="/projects" className="mb-9 inline-block border-b border-rule/40 text-[15px] no-underline transition-colors [@media(hover:hover)]:hover:border-rule">
+          <span aria-hidden="true">←</span> All projects
+        </Link>
+        <SectionHeading as="h1" className="text-[clamp(48px,8vw,104px)] leading-[0.98] [overflow-wrap:anywhere] [text-wrap:balance]">
+          {project.name}
+        </SectionHeading>
+        <div data-reveal>
+          <p className="reveal-up mt-5 max-w-[46ch] text-xl">{project.demoDescription}</p>
+          <dl className="mt-10 grid grid-cols-1 gap-x-8 gap-y-5 border-t border-rule/20 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { label: "Type", value: project.category },
+              { label: "Role", value: project.role.title },
+              ...(stack.length ? [{ label: "Stack", value: stack.join(", ") }] : []),
+            ].map((item, i) => (
+              <div key={item.label} className="reveal-up min-w-0" style={{ "--i": i + 1 } as React.CSSProperties}>
+                <dt className="text-xs uppercase tracking-[0.08em] text-soft">{item.label}</dt>
+                <dd className="mt-1">{item.value}</dd>
+              </div>
+            ))}
+            {links.length > 0 && (
+              <div className="reveal-up min-w-0" style={{ "--i": 4 } as React.CSSProperties}>
+                <dt className="text-xs uppercase tracking-[0.08em] text-soft">Links</dt>
+                <dd className="mt-1 flex flex-wrap gap-x-4">
+                  {links.map((link) => (
+                    <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="underline decoration-rule/40 underline-offset-4 [@media(hover:hover)]:hover:decoration-current">
+                      {link.label} <span aria-hidden="true">↗</span>
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            )}
+          </dl>
         </div>
       </div>
 
-      {/* Overview Section */}
-      <section className="mb-12">
-        <h2 className="text-xl md:text-2xl mb-4 font-thin">Overview</h2>
-        <p className="text-sm md:text-base text-gray-700">{project.overviewDescription}</p>
-      </section>
+      <div data-reveal>
+        {project.media ? (
+          <div className="reveal-wipe relative aspect-video overflow-hidden rounded-[18px] bg-cocoa">
+            <video autoPlay loop muted playsInline className="h-full w-full object-cover">
+              <source src={project.media} type="video/mp4" />
+            </video>
+          </div>
+        ) : (
+          <ProjectShot
+            src={lead}
+            alt={`${project.name} screenshot`}
+            sizes="(min-width: 1120px) 1080px, 100vw"
+            priority
+            className="reveal-wipe rounded-[18px]"
+          />
+        )}
+      </div>
 
-      {/* Key Features */}
-      <section className="mb-12">
-        <h2 className="text-xl md:text-2xl font-thin mb-4">Key Features</h2>
-        <ul className="list-disc pl-6 space-y-2 text-sm md:text-base">
-          {project.keyFeatures.map((feature, index) => (
-            <li key={index}>{feature}</li>
+      <div className="pb-2 pt-8">
+        <StoryBlock title="Overview">
+          <p>{project.overviewDescription}</p>
+        </StoryBlock>
+        {project.role.responsibilities.length > 0 && (
+          <StoryBlock title="What I built">
+            <BulletList items={project.role.responsibilities} />
+          </StoryBlock>
+        )}
+        {project.challenges.length > 0 && (
+          <StoryBlock title="Hard parts">
+            <BulletList items={project.challenges} />
+          </StoryBlock>
+        )}
+      </div>
+
+      {gallery.length > 0 && (
+        <div data-reveal className="grid grid-cols-1 gap-5 py-12 md:grid-cols-2">
+          {gallery.map((src, i) => (
+            <ProjectShot
+              key={src}
+              src={src}
+              alt={`${project.name} screenshot ${i + galleryOffset}`}
+              sizes="(min-width: 768px) 540px, 100vw"
+              className="reveal-wipe rounded-[18px]"
+            />
           ))}
-        </ul>
-      </section>
-
-      {/* Tech Stack */}
-      <section className="mb-12">
-        <h2 className="text-xl md:text-2xl font-thin mb-4">Tech Stack</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <h3 className="font-semibold mb-2">Frontend</h3>
-            <p className="text-sm md:text-base">{project.techStack.frontend.join(", ")}</p>
-          </div>
-          <div>
-            <h3 className="font-semibold mb-2">Backend / Database</h3>
-            <p className="text-sm md:text-base">{project.techStack.backend.join(", ")}</p>
-          </div>
-          <div>
-            <h3 className="font-semibold mb-2">Deployment</h3>
-            <p className="text-sm md:text-base">{project.techStack.deployment.join(", ")}</p>
-          </div>
         </div>
-      </section>
-
-      {/* Screenshots / Demo */}
-      {(project.media || (project.images && project.images.length > 0)) && (
-        <section className="mb-12">
-          <h2 className="text-xl md:text-2xl font-thin mb-4">Screenshots / Demo</h2>
-          <div className="flex flex-col">
-            {project.media && (
-              <div className="relative aspect-video mb-20">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover rounded-lg"
-                >
-                  <source src={project.media} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-            )}
-            {project.images && project.images.length > 0 && (
-              <div className="grid grid-cols-1 gap-4">
-                {project.images.map((image, index) => (
-                  <div key={index} className="relative aspect-video group">
-                    <Image
-                      src={image}
-                      alt={`${project.name} screenshot ${index + 1}`}
-                      fill
-                      className="object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
       )}
 
-      {/* Live Demo & Source Code */}
-      {(project.overviewLink || project.githubLink) && (
-        <section className="mb-12">
-          <h2 className="text-xl md:text-2xl font-thin mb-4">Live Demo & Source Code</h2>
-          <div className="flex gap-4">
-            {project.overviewLink && (
-              <Link href={project.overviewLink} target="_blank">
-                <Button
-                  variant="outline"
-                  className="flex items-center gap-2 transition-all duration-300 hover:bg-black hover:text-white"
-                >
-                  <ExternalLink size={16} />
-                  Live App
-                </Button>
-              </Link>
-            )}
-            {project.githubLink && (
-              <Link href={project.githubLink} target="_blank">
-                <Button
-                  variant="outline"
-                  className="flex items-center gap-2 transition-all duration-300 hover:bg-black hover:text-white"
-                >
-                  <FiGithub size={16} />
-                  GitHub Repo
-                </Button>
-              </Link>
-            )}
-          </div>
-        </section>
+      {project.futureImprovements.length > 0 && (
+        <StoryBlock title="Next">
+          <BulletList items={project.futureImprovements} />
+        </StoryBlock>
       )}
 
-      {/* My Role */}
-      <section className="mb-12">
-        <h2 className="text-xl md:text-2xl font-thin mb-4">My Role</h2>
-        <ul className="list-disc pl-6 mt-2 space-y-2 text-sm md:text-base">
-          {project.role.responsibilities.map((responsibility, index) => (
-            <li key={index}>{responsibility}</li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Challenges & Learnings */}
-      <section className="mb-12">
-        <h2 className="text-xl md:text-2xl font-thin mb-4">Challenges & Learnings</h2>
-        <ul className="list-disc pl-6 space-y-2 text-sm md:text-base">
-          {project.challenges.map((challenge, index) => (
-            <li key={index}>{challenge}</li>
-          ))}
-        </ul>
-      </section>
-
-    </motion.div>
+      {next && (
+        <Link
+          href={`/projects/${next.id}`}
+          className="mt-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-rule/20 pb-20 pt-9 no-underline"
+        >
+          <span className="text-xs uppercase tracking-[0.08em] text-soft">Next project</span>
+          <span className="font-serif text-[clamp(34px,5vw,56px)] leading-[1.05] [overflow-wrap:anywhere]">
+            {next.name} <span aria-hidden="true">→</span>
+          </span>
+        </Link>
+      )}
+      {!next && <div className="pb-20" />}
+    </div>
   );
-} 
+}

@@ -1,38 +1,23 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 export default function ScrollAnimations() {
-  const [isExperienceVisible, setIsExperienceVisible] = useState(false);
-
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsExperienceVisible(true);
-            document.body.style.backgroundColor = "#0a0a0a";
-            document.body.style.transition = "background-color 0.5s ease-in-out";
-          } else {
-            setIsExperienceVisible(false);
-            document.body.style.backgroundColor = "";
-            document.body.style.color = "";
-          }
-        });
-      },
-      { threshold: 0.3 } 
-    );
+    const section = document.getElementById("experience-section");
+    if (!section) return;
+    const body = document.body;
 
-    const experienceSection = document.getElementById("experience-section");
-    if (experienceSection) {
-      observer.observe(experienceSection);
-    }
+    const observer = new IntersectionObserver(
+      ([entry]) => body.classList.toggle("theme-espresso", entry.isIntersecting),
+      { rootMargin: "-45% 0px -45% 0px" }
+    );
+    observer.observe(section);
 
     return () => {
-      if (experienceSection) {
-        observer.unobserve(experienceSection);
-      }
+      observer.disconnect();
+      body.classList.remove("theme-espresso");
     };
   }, []);
 
-  return null; 
-} 
+  return null;
+}

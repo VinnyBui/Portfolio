@@ -1,0 +1,39 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #eadfcf;
+  color: #452826;
+  text-decoration: none;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 200ms var(--ease-out);
+}
+
+.card :global(.project-shot-frame) {
+  transition: transform 300ms var(--ease-out);
+}
+
+.card:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .arrow {
+    transform: translateX(4px);
+  }
+  .card:hover :global(.project-shot-frame) {
+    transform: translate(-6px, -6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .card :global(.project-shot-frame) {
+    transition: none;
+  }
+}

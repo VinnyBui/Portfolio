@@ -1,11 +1,34 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/layout/Navbar";
 import "./globals.css";
 import Footer from "@/components/layout/Footer";
 import { Analytics } from "@vercel/analytics/next"
+import { Instrument_Serif, Bricolage_Grotesque } from "next/font/google";
 
-export const metadata = {
-  title: "Vinh Bui | Portfolio",
-  description: "Welcome to my personal portfolio showcasing my work.",
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const sans = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.vinhbui.dev"),
+  title: "Vinh Bui | Software Engineer",
+  description:
+    "Vinh Bui is a software engineer in Orange County, CA building full-stack web apps with React, Next.js, TypeScript and Supabase.",
+  openGraph: {
+    title: "Vinh Bui | Software Engineer",
+    description: "Full-stack web apps with React, Next.js, TypeScript and Supabase.",
+    siteName: "Vinh Bui",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -14,13 +37,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="flex flex-col min-h-screen">
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f=clash-display@400,500,600,700&f=chubbo@400,500,700&f=boska@400&display=swap"
+    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if("IntersectionObserver" in window)document.documentElement.dataset.motion=""`,
+          }}
         />
+      </head>
+      <body className="flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-1">
           {children}

@@ -67,7 +67,7 @@ export const projects: Project[] = [
     challenges: [
       "Moving from Firestore's document model to a relational PostgreSQL schema meant rethinking how products, units, shipments, and returns relate to each other",
       "Writing row-level security policies so each staff role only reaches the data it needs, while the public catalog can read availability without exposing internal records",
-      "This was my first time using AWS: setting up an S3 bucket, scoping credentials to only what the backup job needed, and wiring it into a scheduled GitHub Actions workflow",
+      "This was my first time using AWS: setting up an S3 bucket, creating an IAM user limited to uploading to that one bucket, storing its key as a GitHub Actions secret, and wiring it into a scheduled backup workflow",
     ],
     futureImprovements: [
       "Automatically cross-reference unit serial numbers against Cisco's coverage tools to confirm each device's warranty or support contract is still active",

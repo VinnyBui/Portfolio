@@ -4,9 +4,13 @@ import ProjectCard from "@/components/features/ProjectCard";
 import RevealOnScroll from "@/components/features/RevealOnScroll";
 import { projects } from "@/lib/projectsData";
 
+const title = "Projects | Vinh Bui";
+const description = "Every project Vinh Bui has built, with write-ups of what he did and what was hard.";
+
 export const metadata: Metadata = {
-  title: "Projects | Vinh Bui",
-  description: "Every project Vinh Bui has built, with write-ups of what he did and what was hard.",
+  title,
+  description,
+  openGraph: { title, description, url: "/projects" },
 };
 
 export default function ProjectsPage() {

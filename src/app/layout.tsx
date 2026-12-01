@@ -26,7 +26,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Vinh Bui | Software Engineer",
     description: "Full-stack web apps with React, Next.js, TypeScript and Supabase.",
-    url: "/",
     siteName: "Vinh Bui",
     type: "website",
   },

@@ -16,7 +16,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const project = projects.find((p) => p.id === id);
   if (!project) return { title: "Project not found | Vinh Bui" };
-  return { title: `${project.name} | Vinh Bui`, description: project.demoDescription };
+  const title = `${project.name} | Vinh Bui`;
+  return {
+    title,
+    description: project.demoDescription,
+    openGraph: { title, description: project.demoDescription, url: `/projects/${project.id}` },
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {

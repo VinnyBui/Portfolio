@@ -10,10 +10,10 @@ export default function NotFound() {
         This page doesn&apos;t exist. The link may be old, or the project may have moved.
       </p>
       <div className="mt-9 flex flex-wrap gap-x-7 gap-y-3">
-        <Link href="/projects" className="border-b border-rule/40 no-underline hover:border-rule">
+        <Link href="/projects" className="border-b border-rule/40 no-underline [@media(hover:hover)]:hover:border-rule">
           See all projects
         </Link>
-        <Link href="/" className="border-b border-rule/40 no-underline hover:border-rule">
+        <Link href="/" className="border-b border-rule/40 no-underline [@media(hover:hover)]:hover:border-rule">
           Go home
         </Link>
       </div>

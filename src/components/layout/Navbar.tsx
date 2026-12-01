@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { MenuIcon } from "lucide-react";
 import { Sheet, SheetTrigger, SheetContent, SheetClose, SheetTitle } from "@/components/ui/sheet";
 import Link from "next/link";
@@ -23,6 +23,7 @@ const Navbar = () => {
   const headerRef = useRef<HTMLElement>(null);
   const holdHiddenRef = useRef(false);
   const holdTimerRef = useRef<number | undefined>(undefined);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const setHidden = (hidden: boolean) => {
     const header = headerRef.current;
@@ -104,7 +105,7 @@ const Navbar = () => {
         </nav>
 
         {/* Mobile Menu (Sheet) */}
-        <Sheet>
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
             <button
               className="-mr-[calc(8*var(--u))] grid h-[calc(40*var(--u))] min-h-11 w-[calc(40*var(--u))] min-w-11 place-items-center lg:hidden"
@@ -119,7 +120,14 @@ const Navbar = () => {
               <nav className="mt-6 flex flex-col gap-6">
                 {SECTION_LINKS.map((link) => (
                   <SheetClose asChild key={link.id}>
-                    <Link href={link.href} onClick={(e) => scrollToSection(e, link.id)} className={sheetLinkClass}>
+                    <Link
+                      href={link.href}
+                      onClick={(e) => {
+                        setMenuOpen(false);
+                        scrollToSection(e, link.id);
+                      }}
+                      className={sheetLinkClass}
+                    >
                       {link.label}
                     </Link>
                   </SheetClose>

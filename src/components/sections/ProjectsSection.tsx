@@ -11,7 +11,7 @@ export default function ProjectsSection() {
         <div data-reveal>
           <Link
             href="/projects"
-            className="reveal-up inline-block border-b border-rule/40 pb-0.5 text-base no-underline transition-colors hover:border-rule"
+            className="reveal-up inline-block border-b border-rule/40 pb-0.5 text-base no-underline transition-colors [@media(hover:hover)]:hover:border-rule"
           >
             View all projects <span aria-hidden="true">→</span>
           </Link>

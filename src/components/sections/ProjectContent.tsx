@@ -47,7 +47,7 @@ export default function ProjectContent({ project, next }: Props) {
   return (
     <div className="mx-auto max-w-[1120px] px-5">
       <div className="pb-11 pt-10">
-        <Link href="/projects" className="mb-9 inline-block border-b border-rule/40 text-[15px] no-underline transition-colors hover:border-rule">
+        <Link href="/projects" className="mb-9 inline-block border-b border-rule/40 text-[15px] no-underline transition-colors [@media(hover:hover)]:hover:border-rule">
           <span aria-hidden="true">←</span> All projects
         </Link>
         <SectionHeading as="h1" className="text-[clamp(48px,8vw,104px)] leading-[0.98] [overflow-wrap:anywhere] [text-wrap:balance]">
@@ -71,7 +71,7 @@ export default function ProjectContent({ project, next }: Props) {
                 <dt className="text-xs uppercase tracking-[0.08em] text-soft">Links</dt>
                 <dd className="mt-1 flex flex-wrap gap-x-4">
                   {links.map((link) => (
-                    <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="underline decoration-rule/40 underline-offset-4 hover:decoration-current">
+                    <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="underline decoration-rule/40 underline-offset-4 [@media(hover:hover)]:hover:decoration-current">
                       {link.label} <span aria-hidden="true">↗</span>
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>

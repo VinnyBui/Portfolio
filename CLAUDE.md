@@ -16,7 +16,7 @@ No test suite.
 
 ## Architecture
 
-Single-site Next.js 15 App Router portfolio (React 19, Tailwind 3, `motion`), deployed on Vercel (`@vercel/analytics` in the root layout). Path alias `@/*` → `src/*`.
+Single-site Next.js 15 App Router portfolio (React 19, Tailwind 3), deployed on Vercel (`@vercel/analytics` in the root layout). Path alias `@/*` → `src/*`.
 
 - Routes: `/` composes `HeroSection`, `AboutSection`, `ExperienceSection`, `ProjectsSection` (a drag/swipe carousel, `ProjectCarousel`) inside `src/app/page.tsx`; `/projects` is the grid of every project; `/projects/[id]` is statically generated from the `projects` array, renders `ProjectContent` with a "next project" link that wraps around, and calls `notFound()` for unknown ids (styled page in `src/app/not-found.tsx`).
 - Content is plain TypeScript, not a CMS or database:
@@ -36,7 +36,7 @@ Single-site Next.js 15 App Router portfolio (React 19, Tailwind 3, `motion`), de
 
 - Styling: Tailwind by default. Use a co-located `*.module.css` only for bespoke, animation-heavy or mockup-port code where utilities would be harder to read (currently `HeroSection.module.css` and `ProjectCard.module.css`). Shared tokens stay in `tailwind.config.ts` / CSS variables.
 - Hover styles are wrapped in `[@media(hover:hover)]:` so they don't stick on touch screens; follow that pattern.
-- Import animations from `motion/react` (the `framer-motion` package was removed).
+- Motion is plain CSS and small effects, no animation library (`motion` and `framer-motion` were removed). Add one only if a new interaction needs it.
 - Component files are PascalCase (`HeroSection.tsx`). The dev machine is Windows (case-insensitive), so after renaming a file by case, check `git ls-files` shows the new casing, or Vercel's Linux build will fail.
 - When replacing a file in `public/` (e.g. the resume), update the path in `siteConfig.ts` / `projectsData.ts` to match; nothing checks these links at build time.
 - Stay on Next 15 / Tailwind 3 / TypeScript 5 unless asked to upgrade. `npm audit` reports a PostCSS advisory bundled in Next 15 that only the Next 16 upgrade fixes.

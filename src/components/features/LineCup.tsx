@@ -2,6 +2,7 @@
 import { useEffect, type CSSProperties } from "react";
 
 const SEQUENCE_MS = 3500;
+const STRICT_MODE_GRACE_MS = 100;
 
 function markPlayed() {
   document.documentElement.dataset.cupPlayed = "1";
@@ -37,10 +38,11 @@ const delay = (seconds: number, duration?: number): CSSProperties => ({
 export default function LineCup({ className }: { className?: string }) {
   useEffect(() => {
     if (document.documentElement.dataset.cupPlayed) return;
+    const mountedAt = performance.now();
     const timer = window.setTimeout(markPlayed, SEQUENCE_MS);
     return () => {
       window.clearTimeout(timer);
-      markPlayed();
+      if (performance.now() - mountedAt > STRICT_MODE_GRACE_MS) markPlayed();
     };
   }, []);
 

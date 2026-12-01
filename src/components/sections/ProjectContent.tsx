@@ -43,6 +43,8 @@ export default function ProjectContent({ project, next }: Props) {
     { label: "GitHub", href: project.githubLink },
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
   const [lead, ...rest] = project.images;
+  const gallery = project.media ? project.images : rest;
+  const galleryOffset = project.media ? 1 : 2;
 
   return (
     <div className="mx-auto max-w-[1120px] px-5">
@@ -117,13 +119,13 @@ export default function ProjectContent({ project, next }: Props) {
         )}
       </div>
 
-      {(project.media ? project.images : rest).length > 0 && (
+      {gallery.length > 0 && (
         <div data-reveal className="grid grid-cols-1 gap-5 py-12 md:grid-cols-2">
-          {(project.media ? project.images : rest).map((src, i) => (
+          {gallery.map((src, i) => (
             <ProjectShot
               key={src}
               src={src}
-              alt={`${project.name} screenshot ${i + 2}`}
+              alt={`${project.name} screenshot ${i + galleryOffset}`}
               sizes="(min-width: 768px) 540px, 100vw"
               className="reveal-wipe rounded-[18px]"
             />

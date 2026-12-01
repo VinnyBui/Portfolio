@@ -131,9 +131,10 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
   };
 
   const onCardClick = (i: number) => (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (suppressClick.current) {
+    const suppress = suppressClick.current && e.detail > 0;
+    suppressClick.current = false;
+    if (suppress) {
       e.preventDefault();
-      suppressClick.current = false;
       return;
     }
     if (i !== activeRef.current && e.detail > 0) {
@@ -163,7 +164,7 @@ export default function ProjectCarousel({ projects }: { projects: Project[] }) {
         onDragStart={(e) => e.preventDefault()}
         data-dragging={dragging}
         data-free={free}
-        className="flex gap-3.5 overflow-x-auto overscroll-x-contain px-[calc(50%-var(--cw)/2)] pb-3 pt-2 [scrollbar-width:none] snap-x snap-mandatory sm:gap-6 data-[free=true]:snap-none data-[dragging=true]:cursor-grabbing data-[dragging=true]:select-none [&::-webkit-scrollbar]:hidden [@media(hover:hover)_and_(pointer:fine)]:cursor-grab"
+        className="relative flex gap-3.5 overflow-x-auto overscroll-x-contain px-[calc(50%-var(--cw)/2)] pb-3 pt-2 [scrollbar-width:none] snap-x snap-mandatory sm:gap-6 data-[free=true]:snap-none data-[dragging=true]:cursor-grabbing data-[dragging=true]:select-none [&::-webkit-scrollbar]:hidden [@media(hover:hover)_and_(pointer:fine)]:cursor-grab"
       >
         {projects.map((project, i) => (
           <div

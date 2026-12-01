@@ -30,7 +30,13 @@ export const projects: Project[] = [
     name: "Inventory Management Platform",
     category: "Freelance · ProNetworks",
     media: "",
-    images: [],
+    images: [
+      "/projects/pronetworks/01.jpg",
+      "/projects/pronetworks/02.jpg",
+      "/projects/pronetworks/03.jpg",
+      "/projects/pronetworks/04.jpg",
+      "/projects/pronetworks/05.jpg"
+    ],
     demoDescription: "A full-stack inventory platform tracking 20,000+ serialized hardware units, with role-based staff tools and a public catalog where customers can check availability.",
     overviewDescription: "A full-stack inventory platform for ProNetworks that tracks more than 20,000 serialized hardware units by product, shelf location, and condition. Staff manage products, units, shipments, and returns behind role-based access, while a customer-facing website offers a searchable catalog so customers can check availability. It replaces the company's earlier Firebase system with a relational PostgreSQL schema on Supabase.",
     technologies: ["Next.js", "TypeScript", "Supabase"],
@@ -70,7 +76,14 @@ export const projects: Project[] = [
     name: "SilkLash Nbrow",
     category: "Freelance - Client website",
     media: "",
-    images: [],
+    images: [
+      "/projects/silklash/01.jpg",
+      "/projects/silklash/02.jpg",
+      "/projects/silklash/03.jpg",
+      "/projects/silklash/04.jpg",
+      "/projects/silklash/05.jpg",
+      "/projects/silklash/06.jpg"
+    ],
     demoDescription: "A modern, mobile-responsive website designed to help a local lash technician showcase services, attract new clients, and grow her beauty business.",
     overviewDescription: "SilkLash Nbrow is an elegant business website built for a local lash technician to establish an online presence and attract clientele. The site highlights services, pricing, and contact information, with a strong focus on mobile usability and SEO optimization to drive local discovery. Designed with simplicity and professionalism in mind, it enables potential clients to quickly learn about offerings and book appointments.",
     overviewLink: "https://www.silklashnbrow.com/",
